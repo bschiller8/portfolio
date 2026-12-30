@@ -1,342 +1,376 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Grocerly — Case Study</title>
-    <meta
-      name="description"
-      content="Grocerly case study — grocery shopping + meal planning UX with calendar integration, pantry tracking, and dietary support."
-    />
-    <link rel="stylesheet" href="../assets/style.css" />
-
-
-    <style>
-      .hero-visual{
-        margin: 18px 0 22px;
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background: rgba(255,255,255,0.02);
-        box-shadow: 0 12px 42px rgba(0,0,0,0.35);
-      }
-      .hero-visual img{
-        width: 100%;
-        display: block;
-      }
-      .hero-visual .caption{
-        padding: 10px 14px;
-        color: rgba(255,255,255,0.68);
-        font-size: 13px;
-        border-top: 1px solid var(--line);
-      }
-
-
-      .slides-wrapper{
-        position: relative;
-        width: 100%;
-        padding-top: 56.25%; 
-        margin-top: 16px;
-
-        border-radius: 18px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background: rgba(255,255,255,0.02);
-        box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-      }
-      .slides-wrapper iframe{
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-
-      .gallery{
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
-        margin-top: 14px;
-      }
-      figure.shot{
-        margin: 0;
-        border-radius: 16px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background: rgba(255,255,255,0.02);
-      }
-      .shot img{
-        width: 100%;
-        display: block;
-      }
-      .shot figcaption{
-        padding: 10px 12px;
-        font-size: 13px;
-        color: rgba(255,255,255,0.68);
-        border-top: 1px solid var(--line);
-      }
-
-      @media (max-width: 900px){
-        .gallery{ grid-template-columns: 1fr; }
-      }
-    </style>
-  </head>
-
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="container case-topbar" aria-label="Case study header">
-      <a class="back-btn" href="../index.html#case-studies" aria-label="Back to case studies">
-        ← Back
-      </a>
-
-      <div class="case-topbar-title">
-        <span class="case-topbar-kicker">Case Study</span>
-        <span class="case-topbar-name">Grocerly</span>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Grocerly — Benjamin Schiller's human-centered design project exploring meal planning, grocery shopping and pantry management.">
+<title>Grocerly — Benjamin Schiller</title>
+<style>
+@font-face{font-family:Cover;src:url("../assets/fonts/BarlowCondensed_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Editorial;src:url("../assets/fonts/BodoniModa_400Regular_Italic.ttf") format("truetype");font-style:italic;font-display:swap}
+@font-face{font-family:Grotesk;src:url("../assets/fonts/SpaceGrotesk_400Regular.ttf") format("truetype");font-display:swap}
+:root{--night:#10282b;--deep:#0c2023;--blue:#173744;--cream:#f2e8cc;--light:#f9f4e6;--green:#c5d2b2;--pale:#e4ead7;--orange:#df884c;--ink:#182d29;--moss:#3e6249;--display:Cover,Impact,"Arial Narrow",sans-serif;--body:Grotesk,"Helvetica Neue",Arial,sans-serif;--serif:Editorial,Georgia,serif;--side:clamp(23px,7.2vw,115px);--nav-height:72px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height) + 20px)}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+h1,h2,h3{line-height:1}
+button,a{color:inherit}
+a{text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+a:focus-visible,button:focus-visible{outline:3px solid #f3ab71;outline-offset:5px}
+.light a:focus-visible,.light button:focus-visible{outline-color:#315e45}
+[hidden]{display:none!important}
+.skip-link{position:absolute;top:-90px;left:16px;z-index:100;background:var(--cream);color:var(--ink);padding:12px}
+.skip-link:focus{top:12px}
+/* One consistent navigation for the entire study. */
+.case-nav{position:sticky;top:0;z-index:30;min-height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px var(--side);background:var(--deep);border-bottom:1px solid #b8c9aa45;--progress:0}
+.back-link{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;font-size:14px}
+.back-link span{color:var(--orange);font-size:23px;line-height:1}
+.chapter-nav{display:flex;gap:clamp(13px,2.2vw,35px);align-items:center;min-width:0}
+.chapter-nav a{font:700 13px/1.3 var(--body);white-space:nowrap;padding:8px 0}
+.chapter-nav a:hover,.chapter-nav a[aria-current]{color:#f2ab77;text-decoration:underline;text-underline-offset:6px}
+.read-progress{position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--orange);transform:scaleX(var(--progress));transform-origin:left}
+.page{max-width:1800px;margin-inline:auto}
+/* Hero: actual wireframes in a geometric orbital composition. */
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4.7vw,70px);min-height:clamp(540px,77svh,840px);padding:clamp(60px,8vw,115px) var(--side) clamp(50px,7vw,100px);background:#10282b}
+.hero:before,.sky:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 20% 40%,#f7e8cc 0 .65px,transparent .95px),radial-gradient(circle at 72% 87%,#b7d1bf 0 .5px,transparent .85px);background-size:173px 179px,229px 139px;opacity:.27}
+.hero-intro{position:relative;z-index:2;min-width:0}
+.eyebrow{font:700 13px/1.4 var(--body);letter-spacing:.11em;text-transform:uppercase;color:#bbd0b3;margin-bottom:18px}
+.hero h1{font:700 clamp(70px,9.5vw,154px)/.79 var(--display);letter-spacing:-.055em;margin-bottom:23px}
+.hero h1 span{color:var(--orange)}
+.hero-subtitle{font:italic clamp(27px,3.3vw,51px)/1.05 var(--serif);letter-spacing:-.045em;color:#edc997;margin-bottom:25px;max-width:575px}
+.hero-summary{font-size:clamp(17px,1.5vw,22px);line-height:1.5;max-width:510px;color:#eceddd}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;border-radius:100px;padding:13px 20px;min-height:48px;font-weight:700;font-size:15px;transition:background .2s,transform .2s}
+.primary{background:var(--orange);color:var(--deep);border:1px solid var(--orange)}
+.primary:hover{background:#f4b17b;transform:translateY(-2px)}
+.secondary{border:1px solid currentColor}
+.secondary:hover{background:var(--ink);color:var(--cream)}
+.hero .secondary:hover,.sky .secondary:hover{background:var(--cream);color:var(--deep)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-visual{position:relative;isolation:isolate;display:grid;place-items:center;padding:clamp(10px,2vw,25px);min-width:0;margin-block:20px}
+.hero-visual:before{content:"";position:absolute;inset:5% 0;border-radius:50%;border:1px solid #b8cfb37a;transform:rotate(-25deg);height:90%;width:105%;z-index:-1}
+.hero-visual:after{content:"";position:absolute;z-index:-1;right:-5%;top:-14%;width:47%;aspect-ratio:1;border-radius:50%;background:var(--orange);box-shadow:inset -10px -14px 0 #b85d3236}
+.wireframe{width:100%;padding:0;background:#202020;border:1px solid #d9e2c8a1;border-radius:5px;box-shadow:10px 13px 0 #061d218a;transform:rotate(-2deg);transition:transform .25s;cursor:zoom-in;position:relative;text-align:left}
+.wireframe:hover{transform:rotate(0)}
+.wireframe img{width:100%;height:auto;aspect-ratio:2036/1226}
+.wireframe-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:var(--deep);font-size:13px;color:var(--light)}
+.wireframe-meta span:last-child{font-size:18px;color:var(--orange)}
+/* Quick scan is deliberately concise. */
+.facts{background:var(--green);color:var(--ink);padding:25px var(--side);display:grid;grid-template-columns:1fr .65fr 1fr;gap:25px}
+.facts>div{border-left:1px solid #3d5c466e;padding:3px 0 3px 18px}
+.facts>div:first-child{border-left:0;padding-left:0}
+.facts dt{font:700 12px/1.3 var(--body);text-transform:uppercase;letter-spacing:.08em;color:#36583e;margin-bottom:7px}
+.facts dd{font:700 clamp(16px,1.7vw,23px)/1.25 var(--body)}
+.chapter{padding:clamp(42px,6.7vw,102px) var(--side);position:relative;isolation:isolate}
+.light{background:var(--pale);color:var(--ink)}
+.sky{background:var(--blue);color:var(--cream);overflow:hidden}
+.chapter-heading{font:700 clamp(63px,8.4vw,130px)/.77 var(--display);letter-spacing:-.047em}
+.chapter-heading em{font:italic .72em/.95 var(--serif);letter-spacing:-.06em}
+.light .chapter-heading em{color:#416848}
+.sky .chapter-heading em{color:#e2a36a}
+/* Overview: large typographic design goal, plus two brief narrative columns. */
+.overview{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(28px,7vw,105px)}
+.overview h2{position:relative}
+.overview-text{min-width:0}
+.lead{font:clamp(24px,3vw,42px)/1.25 var(--body);letter-spacing:-.045em;max-width:750px}
+.overview-text>p+ p{margin-top:22px}
+.goal-row{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:33px;padding-top:23px;border-top:1px solid #36583e57}
+.goal-row h3{font:700 15px/1.3 var(--body);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;color:#36583e}
+.goal-row p{font-size:16px;line-height:1.55}
+/* Problem: three orbiting concerns around the design question. */
+.problem{background:#193a3d;color:var(--cream);overflow:hidden}
+.problem:after{content:"";position:absolute;right:-200px;top:-260px;border:1px solid #8ab09861;width:600px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 40px #a5c2a211,0 0 0 90px #a5c2a210;z-index:-1}
+.problem-head{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:end;margin-bottom:clamp(30px,5vw,70px)}
+.problem-head p{font-size:clamp(18px,2vw,26px);max-width:480px;line-height:1.45;color:#e0e6ce}
+.problem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,65px);border-block:1px solid #b1d0bc52;padding:clamp(20px,3vw,44px) 0}
+.problem-item{min-width:0}
+.problem-item .orbit-dot{display:block;width:17px;aspect-ratio:1;border:1px solid #f2e8cc;border-radius:50%;margin-bottom:18px;box-shadow:0 0 0 6px #f2e8cc15}
+.problem-item:nth-child(2) .orbit-dot{background:var(--orange);border-color:var(--orange)}
+.problem-item:nth-child(3) .orbit-dot{background:var(--green);border-color:var(--green)}
+.problem-item h3{font:700 clamp(28px,3.3vw,51px)/.95 var(--display);margin-bottom:13px;letter-spacing:-.02em}
+.problem-item p{font-size:17px;line-height:1.55;color:#edf0df}
+/* Scroll-led process: the left index stays in view; steps remain readable without JS. */
+.process{display:grid;grid-template-columns:minmax(220px,.86fr) minmax(0,1.14fr);gap:clamp(35px,8vw,110px);background:var(--cream)}
+.process-index{position:sticky;top:calc(var(--nav-height) + 36px);align-self:start}
+.process-index>p{max-width:330px;font-size:18px;margin-top:20px}
+.step-index{display:grid;gap:6px;margin-top:30px}
+.step-index a{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:16px;font-weight:700;border-bottom:1px solid #46634c4d}
+.step-index a span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #4b6c50;border-radius:50%;font:700 13px/1 var(--body)}
+.step-index a[aria-current] span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.step-index a[aria-current]{color:#16452f;text-decoration:underline;text-underline-offset:4px}
+.steps{list-style:none;padding:0;margin:0;position:relative}
+.steps:before{content:"";position:absolute;top:36px;bottom:30px;left:24px;width:1px;background:#44634c7a}
+.step{position:relative;padding:22px 0 44px 76px;min-height:clamp(185px,29vh,310px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #49634b45}
+.step:last-child{border:0}
+.step-number{position:absolute;left:0;top:calc(50% - 24px);display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:var(--cream);border:1px solid #42624a;color:var(--ink);font:700 18px/1 var(--body);transition:background .25s,color .25s,box-shadow .25s}
+.step.is-active .step-number{background:var(--orange);box-shadow:0 0 0 8px #df884c32;color:var(--ink);border-color:#a76035}
+.step h3{font:700 clamp(40px,4.4vw,70px)/.92 var(--display);letter-spacing:-.035em;margin-bottom:12px}
+.step p{font:clamp(17px,1.65vw,21px)/1.5 var(--body);max-width:535px}
+/* Solution: a conceptual grouping (not a fictional product screenshot). */
+.solution-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,75px);align-items:end;margin-bottom:40px}
+.solution-head p{font-size:clamp(18px,2vw,26px);line-height:1.4;color:#e0ebd9;max-width:490px}
+.solution-map{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr minmax(110px,.52fr) 1fr;grid-template-rows:1fr 1fr;gap:clamp(18px,3vw,42px);align-items:center;margin-top:25px}
+.solution-map:before{content:"";position:absolute;left:25%;right:25%;top:12%;bottom:12%;border:1px dashed #d4e4be74;border-radius:50%;z-index:-1;transform:rotate(-14deg)}
+.map-core{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:1;border-radius:50%;background:var(--orange);color:var(--deep);display:grid;place-items:center;text-align:center;font:700 clamp(20px,3vw,44px)/.9 var(--display);letter-spacing:-.025em;box-shadow:0 0 0 12px #df884c20;z-index:1}
+.feature{padding:22px 0;border-top:1px solid #c5d6b367;position:relative}
+.feature:nth-child(2){grid-column:1;grid-row:1}
+.feature:nth-child(3){grid-column:3;grid-row:1}
+.feature:nth-child(4){grid-column:1;grid-row:2}
+.feature:nth-child(5){grid-column:3;grid-row:2}
+.feature h3{font:700 clamp(29px,3.1vw,48px)/.95 var(--display);margin-bottom:10px}
+.feature p{font-size:17px;line-height:1.5;color:#e1ead8;max-width:420px}
+.feature h3:before{content:"✦ ";color:#f2ad72;font-size:.65em;vertical-align:3px}
+/* Presentation is kept embedded and also links to its original host. */
+.presentation{background:#dce5ca}
+.presentation-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.presentation-head .secondary{flex-shrink:0}
+.slide-frame{border:1px solid #405d4b;border-radius:7px;overflow:hidden;background:var(--deep);box-shadow:9px 10px 0 #304b3730;aspect-ratio:16/9;width:100%}
+.slide-frame iframe{width:100%;height:100%;border:0;display:block}
+.presentation-note{font-size:14px;margin-top:19px;color:#36533d}
+.reflection{background:var(--green)}
+.reflection-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,7vw,100px);align-items:start}
+.reflection h3{font:700 35px/.95 var(--display);margin-bottom:17px;letter-spacing:-.025em}
+.reflection-points{display:grid;gap:27px}
+.reflection-group{border-top:1px solid #3c614666;padding-top:22px}
+.reflection-group ul{padding-left:20px;display:grid;gap:9px}
+.reflection-group li{font-size:17px}
+.footer{padding:clamp(36px,5vw,75px) var(--side);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;background:var(--deep)}
+.footer a{font-size:clamp(25px,3.4vw,55px);font-family:var(--display);line-height:1;font-weight:700}
+.footer a:hover{color:var(--orange)}
+.footer small{font-size:13px;color:#b8c9b4}
+/* Full-size wireframe inspection. */
+dialog{width:min(96vw,1240px);max-height:94dvh;margin:auto;padding:14px;background:var(--deep);color:var(--cream);border:1px solid #b2d0bb7d}
+dialog::backdrop{background:#081e21ed}
+.dialog-top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:12px}
+.dialog-top button{background:transparent;border:1px solid #adcbb27c;padding:9px 15px;min-height:44px;color:var(--cream)}
+.dialog-top button:hover{background:var(--cream);color:var(--deep)}
+dialog img{width:100%;height:min(74dvh,800px);object-fit:contain;background:#202020}
+@media(max-width:1050px){.chapter-nav{gap:13px}.chapter-nav a{font-size:12px}.case-nav{gap:15px}.hero{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}.hero h1{font-size:clamp(70px,9.1vw,120px)}.hero-subtitle{font-size:clamp(25px,3vw,39px)}}
+@media(max-width:760px){
+ :root{--nav-height:94px;--side:23px}
+ .case-nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 14px}
+ .back-link{font-size:13px}
+ .chapter-nav{width:100%;overflow-x:auto;gap:17px;padding-bottom:4px;scrollbar-width:thin}
+ .chapter-nav a{font-size:12px;padding:7px 0}
+ .hero{grid-template-columns:1fr;gap:18px;padding:43px var(--side) 40px;min-height:0}
+ .hero h1{font-size:clamp(84px,21vw,142px)}
+ .hero-subtitle{font-size:clamp(27px,7.5vw,43px);margin-bottom:19px}
+ .hero-summary{font-size:17px}
+ .hero-visual{padding:8px;margin-block:25px 3px}
+ .hero-visual:after{right:0;top:-14%;width:32%}
+ .wireframe-meta{font-size:12px}
+ .facts{grid-template-columns:1fr;gap:14px;padding-block:22px}
+ .facts>div{padding:0 0 12px;border-left:0;border-bottom:1px solid #36583e55}
+ .facts>div:last-child{border-bottom:0;padding-bottom:0}
+ .overview,.problem-head,.process,.solution-head,.reflection-body{grid-template-columns:1fr;gap:25px}
+ .chapter-heading{font-size:clamp(62px,15vw,100px)}
+ .lead{font-size:25px}
+ .goal-row{grid-template-columns:1fr;gap:17px}
+ .problem-grid{grid-template-columns:1fr;gap:24px}
+ .problem-item{border-bottom:1px solid #b1d0bc40;padding-bottom:20px}
+ .problem-item:last-child{border:0;padding-bottom:0}
+ .process-index{position:static}
+ .step-index{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px}
+ .step-index a{font-size:14px}
+ .step{min-height:0;padding:22px 0 26px 57px}
+ .step-number{width:39px;height:39px;top:22px;font-size:15px}
+ .steps:before{left:19px;top:35px}
+ .solution-map{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:16px 18px;margin-top:12px;align-items:start}
+ .solution-map:before{display:none}
+ .map-core{grid-column:1/-1;grid-row:1;width:88px;justify-self:center;margin:0 0 14px;font-size:23px}
+ .feature:nth-child(n){grid-column:auto;grid-row:auto}
+ .feature p{font-size:15px}
+ .feature h3{font-size:29px}
+ .presentation-head{display:flex;align-items:flex-start;flex-direction:column;gap:19px}
+ .presentation-head .secondary{min-height:42px;font-size:14px}
+ .slide-frame{aspect-ratio:16/10;box-shadow:5px 5px 0 #304b3730}
+ .reflection h3{font-size:32px}
+}
+@media(max-width:360px){.solution-map{grid-template-columns:1fr}.map-core{grid-column:1}.hero h1{font-size:78px}.wireframe-meta{font-size:11px}.hero-actions .primary,.hero-actions .secondary{font-size:13px;padding:10px 13px}.step{padding-left:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/case-press.css">
+</head>
+<body class="grocerly-press">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="case-nav">
+  <a class="back-link" href="../index.html#work-grocerly"><span aria-hidden="true">←</span> Back to work</a>
+  <nav class="chapter-nav" aria-label="Case study sections">
+    <a href="#overview">Overview</a>
+    <a href="#problem">Problem</a>
+    <a href="#process">Process</a>
+    <a href="#solution">Solution</a>
+    <a href="#slides">Presentation</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+  <div class="read-progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="page">
+  <section class="hero" aria-labelledby="project-title">
+    <div class="hero-intro">
+      <p class="eyebrow">UX research / interaction design / prototyping</p>
+      <h1 id="project-title">Grocerly<span>.</span></h1>
+      <p class="hero-subtitle">Making the weekly grocery trip a little less complicated.</p>
+      <p class="hero-summary">A human-centered design project exploring how a meal calendar and pantry management could reduce the mental load of grocery shopping and meal planning.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#overview">Explore the case study <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="#slides">Presentation <span aria-hidden="true">↗</span></a>
       </div>
-    </header>
-
-    <main id="main" class="container case">
-  
-      <section class="hero">
-        <div class="breadcrumbs" aria-label="Breadcrumb">
-          <a class="link" href="../index.html#case-studies">Case Studies</a>
-          <span class="dot">•</span>
-          <span aria-current="page">Grocerly</span>
-        </div>
-
-        <h1>Grocerly</h1>
-        <p>
-          A human-centered design case study exploring how calendar-based 
-          planning and pantry management can reduce the mental load of weekly meal planning & grocery shopping.
-        </p>
-
-   
-        <div class="hero-visual">
-          <img
-            src="../assets/grocerly/grocerly-hero.png"
-            alt="Grocerly overview screens: planner, pantry, and meal cards"
-            onerror="this.style.display='none'; this.parentElement.querySelector('.caption').textContent='Optional: add a hero image at assets/grocerly/hero.png (Figma export).';"
-          />
-        </div>
-
-        <div class="hero-badges" aria-label="Tags">
-          <span class="badge">UX Design</span>
-          <span class="badge">Interaction Design</span>
-          <span class="badge">Prototyping</span>
-          <span class="badge">HCI Methods</span>
-        </div>
-
-        <div class="quick-scan" role="region" aria-label="Project quick scan">
-          <div class="qs-item">
-            <div class="qs-label">My role</div>
-            <div class="qs-value">UX research + wireframes + prototype iteration</div>
-          </div>
-          <div class="qs-item">
-            <div class="qs-label">Timeline</div>
-            <div class="qs-value">6-week sprint</div>
-          </div>
-          <div class="qs-item">
-            <div class="qs-label">Deliverables</div>
-            <div class="qs-value">Wireframes, prototype, presentation</div>
-          </div>
-          <div class="qs-item">
-            <div class="qs-label">Focus</div>
-            <div class="qs-value">UX research experience</div>
-          </div>
-        </div>
-      </section>
-
-
-      <div class="case-layout">
-        <aside class="toc" aria-label="On this page">
-          <div class="toc-title">On this page</div>
-          <a href="#overview">Overview</a>
-          <a href="#problem">Problem</a>
-          <a href="#process">Process</a>
-          <a href="#solution">Solution</a>
-          <a href="#slides">Presentation</a>
-          <a href="#reflection">Reflection</a>
-        </aside>
-
-        <div class="case-content">
-  
-          <section id="overview" class="section">
-            <div class="section-title">
-              <h2>Overview</h2>
-              <p>What Grocerly is & what I contributed</p>
-            </div>
-
-            <div class="two-col">
-              <div class="panel">
-                <h3>What it is</h3>
-                <ul>
-                  <li>Meal planning + grocery shopping support</li>
-                  <li>Calendar integration for planning meals throughout the week</li>
-                  <li>Pantry tracking to reduce duplicate buying/ food waste</li>
-                </ul>
-              </div>
-
-              <div class="panel">
-                <h3>What I did</h3>
-                <ul>
-                  <li>UX research + ideation (SCAMPER, brain mapping)</li>
-                  <li>Wireframes → prototype iteration</li>
-                  <li>Usability/accessibility improvements based on feedback</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="callout subtle">
-              <h3>Design goal</h3>
-              <p>
-                Make it easier to plan what you're eating throughout the week while supporting dietary constraints and reducing planning/grocery shopping effort.
-              </p>
-            </div>
-          </section>
-
-      
-          <section id="problem" class="section">
-            <div class="section-title">
-              <h2>Problem</h2>
-            </div>
-
-            <div class="grid">
-              <div class="card">
-                <div class="card-top">
-                  <h3>Planning challenges</h3>
-                </div>
-                <p>
-                  Meal planning is often scattered across notes, apps, and memory. Users lose track of what they planned and what they already have.
-                </p>
-              </div>
-
-              <div class="card">
-                <div class="card-top">
-                  <h3>Dietary constraints</h3>
-                </div>
-                <p>
-                  Different people have different dietary constraints including allergies or just simple preferences.
-                </p>
-              </div>
-
-              <div class="card">
-                <div class="card-top">
-                  <h3>Pantry stock</h3>
-                </div>
-                <p>
-                  Users buy duplicates or forget ingredients. Pantry tracking can reduce waste and improve decisions when planning meals.
-                </p>
-              </div>
-            </div>
-          </section>
-
-   
-          <section id="process" class="section">
-            <div class="section-title">
-              <h2>Process</h2>
-            </div>
-
-            <div class="timeline" role="list">
-              <div class="step" role="listitem">
-                <div class="step-title">1) Ideation</div>
-                <div class="step-body">Brain mapping + SCAMPER to generate ideas.</div>
-              </div>
-              <div class="step" role="listitem">
-                <div class="step-title">2) Wireframes</div>
-                <div class="step-body">Low-fidelity wireframes mapping the weekly planning flow.</div>
-              </div>
-              <div class="step" role="listitem">
-                <div class="step-title">3) Prototype</div>
-                <div class="step-body">Clickable interactions for planner, meal cards, pantry, and filters.</div>
-              </div>
-              <div class="step" role="listitem">
-                <div class="step-title">4) Iteration</div>
-                <div class="step-body">Refinements based on feedback.</div>
-              </div>
-            </div>
-
-
-          </section>
-
-  
-          <section id="solution" class="section">
-            <div class="section-title">
-              <h2>Solution</h2>
-            </div>
-
-            <div class="two-col">
-              <div class="panel">
-                <h3>Key features</h3>
-                <ul>
-                  <li>Weekly planner with one-tap meal placement</li>
-                  <li>Meal cards with clear ingredients + dietary tags</li>
-                  <li>Allergy/restriction filters</li>
-                  <li>Pantry list with “already have” and "need" filters</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-  
-          <section id="slides" class="section">
-            <div class="section-title">
-              <h2>Presentation</h2>
-              <p class="slides-hint">Tip: use the arrows at the bottom to navigate slides.</p>
-            </div>
-
-            <div class="slides-wrapper">
-              <iframe
-                src="https://1drv.ms/p/c/397A85EFB6A0683B/IQRXYUirWrLiT6K07exl2pw8AUGLnKb3XtXkOopiRA-lCVA?em=2&amp;wdAr=1.7777777777777777"
-                title="Grocerly Presentation Slides"
-                frameborder="0"
-                allowfullscreen>
-              </iframe>
-            </div>
-
-            <p class="footnote" style="margin-top:10px;">
-              Prefer a full view? <a class="link" href="https://1drv.ms/p/c/397A85EFB6A0683B" target="_blank" rel="noreferrer">Open in PowerPoint</a>.
-            </p>
-          </section>
-
-     
-          <section id="reflection" class="section">
-            <div class="section-title">
-              <h2>Reflection</h2>
-            </div>
-
-            <div class="two-col">
-              <div class="panel">
-                <h3>What I learned</h3>
-                <ul>
-                  <li>Meal planning is less about features and more about reducing mental load.</li>
-                  <li>Small clarity improvements (labels, structure) strongly affect confidence.</li>
-                  <li>How to apply HCI principles (cognitive load, visibility, error prevention, etc.) to real design decisions</li>
-                </ul>
-              </div>
-
-              <div class="panel">
-                <h3>Next improvements</h3>
-                <ul>
-                  <li>Test planner interactions with real routines</li>
-                  <li>Add accessibility checks (focus states, contrast, keyboard nav)</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="cta" style="margin-top:14px;">
-              <a class="btn" href="../index.html#case-studies">← Back to case studies</a>
-            </div>
-          </section>
-        </div>
+    </div>
+    <figure class="hero-visual">
+      <button class="wireframe" id="open-wireframe" type="button" aria-label="Enlarge the original Grocerly wireframes">
+        <img src="../assets/grocerly/grocerly-hero.png" width="2036" height="1226" alt="Three early Grocerly grocery shopping wireframes showing Home, Products, and Checkout.">
+        <span class="wireframe-meta"><span>Original low-fidelity wireframes</span><span aria-hidden="true">↗</span></span>
+      </button>
+    </figure>
+  </section>
+  <dl class="facts" aria-label="Project details">
+    <div><dt>My role</dt><dd>UX research, wireframing and prototype iteration</dd></div>
+    <div><dt>Timeline</dt><dd>6-week design sprint</dd></div>
+    <div><dt>Deliverables</dt><dd>Wireframes, prototype, presentation</dd></div>
+  </dl>
+  <section id="overview" class="chapter light overview" aria-labelledby="overview-title" data-chapter>
+    <h2 class="chapter-heading" id="overview-title">What is<br><em>Grocerly?</em></h2>
+    <div class="overview-text">
+      <p class="lead">Planning meals, knowing what you already have, and figuring out what you need — all in one place.</p>
+      <p>Grocerly combines meal planning and grocery shopping with a calendar and pantry tracking. The aim is to support dietary preferences and restrictions while making the weekly planning process less demanding.</p>
+      <div class="goal-row">
+        <div><h3>Design goal</h3><p>Reduce the effort involved in planning meals and avoid unnecessary grocery purchases.</p></div>
+        <div><h3>My contribution</h3><p>Research and ideation, brain mapping and SCAMPER, low-fidelity wireframes, prototype iteration and refinements informed by feedback.</p></div>
       </div>
-    </main>
-
-    <footer class="container footer">
-      <span>© <span id="y"></span> Benjamin Schiller</span>
-      <script>
-        document.getElementById("y").textContent = new Date().getFullYear();
-      </script>
-    </footer>
-  </body>
+    </div>
+  </section>
+  <section id="problem" class="chapter sky problem" aria-labelledby="problem-title" data-chapter>
+    <div class="problem-head">
+      <h2 id="problem-title" class="chapter-heading">The<br><em>problem.</em></h2>
+      <p>Grocery shopping involves a lot of small decisions. The challenge was to bring the information people need together, without introducing another complicated tool.</p>
+    </div>
+    <div class="problem-grid">
+      <article class="problem-item"><span class="orbit-dot" aria-hidden="true"></span><h3>Scattered planning</h3><p>Meals are often planned across notes, apps and memory, making it difficult to remember what's on the menu for the week.</p></article>
+      <article class="problem-item"><span class="orbit-dot" aria-hidden="true"></span><h3>Dietary constraints</h3><p>Allergies, restrictions and personal preferences affect which meals and products work for different people.</p></article>
+      <article class="problem-item"><span class="orbit-dot" aria-hidden="true"></span><h3>Pantry uncertainty</h3><p>Forgetting which ingredients are already at home can lead to duplicate purchases and unnecessary food waste.</p></article>
+    </div>
+  </section>
+  <section id="process" class="chapter light process" aria-labelledby="process-title" data-chapter>
+    <div class="process-index">
+      <h2 id="process-title" class="chapter-heading">From idea<br><em>to prototype.</em></h2>
+      <p>A six-week sprint from initial exploration to a clickable concept and iterative refinement.</p>
+      <nav class="step-index" aria-label="Design process stages">
+        <a href="#ideation"><span>1</span> Ideation</a>
+        <a href="#wireframes"><span>2</span> Wireframes</a>
+        <a href="#prototype"><span>3</span> Prototype</a>
+        <a href="#iteration"><span>4</span> Iteration</a>
+      </nav>
+    </div>
+    <ol class="steps">
+      <li id="ideation" class="step"><span class="step-number" aria-hidden="true">01</span><h3>Ideation</h3><p>Used brain mapping and SCAMPER to explore ways of connecting meal planning, grocery shopping and pantry management.</p></li>
+      <li id="wireframes" class="step"><span class="step-number" aria-hidden="true">02</span><h3>Wireframes</h3><p>Developed low-fidelity wireframes to explore grocery interactions and the weekly planning flow before refining the interface.</p></li>
+      <li id="prototype" class="step"><span class="step-number" aria-hidden="true">03</span><h3>Prototype</h3><p>Created clickable interactions for a planner, meal cards, pantry and filters, turning the concept into something users could interact with.</p></li>
+      <li id="iteration" class="step"><span class="step-number" aria-hidden="true">04</span><h3>Iteration</h3><p>Made refinements based on feedback, with attention to clearer labels, structure, usability and accessibility.</p></li>
+    </ol>
+  </section>
+  <section id="solution" class="chapter sky solution" aria-labelledby="solution-title" data-chapter>
+    <div class="solution-head">
+      <h2 id="solution-title" class="chapter-heading">One connected<br><em>experience.</em></h2>
+      <p>Four complementary features turn separate planning and shopping tasks into a more cohesive experience.</p>
+    </div>
+    <div class="solution-map">
+      <div class="map-core" aria-hidden="true">Grocerly</div>
+      <article class="feature"><h3>Weekly planner</h3><p>Place meals on the calendar with a tap and see what's planned for the week.</p></article>
+      <article class="feature"><h3>Meal cards</h3><p>Show ingredients and dietary tags to help users make informed choices.</p></article>
+      <article class="feature"><h3>Pantry list</h3><p>Distinguish ingredients users already have from those they still need.</p></article>
+      <article class="feature"><h3>Dietary filters</h3><p>Support filtering around allergies, restrictions and preferences.</p></article>
+    </div>
+  </section>
+  <section id="slides" class="chapter light presentation" aria-labelledby="slides-title" data-chapter>
+    <div class="presentation-head">
+      <h2 id="slides-title" class="chapter-heading">The<br><em>presentation.</em></h2>
+      <a class="secondary" href="https://1drv.ms/p/c/397A85EFB6A0683B" target="_blank" rel="noopener noreferrer">Open in PowerPoint <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="slide-frame">
+      <iframe src="https://1drv.ms/p/c/397A85EFB6A0683B/IQRXYUirWrLiT6K07exl2pw8AUGLnKb3XtXkOopiRA-lCVA?em=2&amp;wdAr=1.7777777777777777" title="Original Grocerly project presentation" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="presentation-note">Use the presentation's controls to navigate the original slides. If the embed is unavailable, open the presentation in PowerPoint.</p>
+  </section>
+  <section id="reflection" class="chapter light reflection" aria-labelledby="reflection-title" data-chapter>
+    <div class="reflection-body">
+      <h2 id="reflection-title" class="chapter-heading">Looking<br><em>back.</em></h2>
+      <div class="reflection-points">
+        <p class="lead">Good meal planning design isn't about adding more features. It's about reducing mental effort.</p>
+        <div class="reflection-group"><h3>What I learned</h3><ul><li>Small improvements in labels and structure can make an interface easier to understand.</li><li>Cognitive load, visibility and error prevention are practical principles that inform everyday design decisions.</li></ul></div>
+        <div class="reflection-group"><h3>Where I'd take it next</h3><ul><li>Test the planner with people's real weekly routines.</li><li>Conduct further accessibility checks, including keyboard navigation, focus states and contrast.</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../index.html#work-grocerly"><span aria-hidden="true">← </span>Explore more work</a>
+  <small>© <span id="year">2026</span> Benjamin O. Schiller</small>
+</footer>
+<dialog id="wireframe-dialog" aria-labelledby="wireframe-title">
+  <div class="dialog-top"><p id="wireframe-title">Original Grocerly wireframes</p><button id="close-wireframe" type="button">Close ✕</button></div>
+  <img src="../assets/grocerly/grocerly-hero.png" alt="Home, Products and Checkout low-fidelity wireframes for Grocerly.">
+</dialog>
+<script>
+(() => {
+  const nav = document.querySelector('.case-nav');
+  const chapterLinks = [...document.querySelectorAll('.chapter-nav a')];
+  const chapters = [...document.querySelectorAll('[data-chapter]')];
+  const stepLinks = [...document.querySelectorAll('.step-index a')];
+  const steps = [...document.querySelectorAll('.step')];
+  let pending = false;
+  function mark(links, id) {
+    for (const link of links) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function update() {
+    pending=false;
+    const max = document.documentElement.scrollHeight-innerHeight;
+    const ratio = max > 0 ? Math.min(1,Math.max(0,scrollY/max)) : 0;
+    nav.style.setProperty('--progress',ratio);
+    const line = Math.max(nav.offsetHeight+25, innerHeight*.36);
+    let chapter = null;
+    for (const section of chapters) if(section.getBoundingClientRect().top <= line) chapter=section.id;
+    if (ratio>.99) chapter='reflection';
+    mark(chapterLinks,chapter);
+    let activeStep = steps[0].id;
+    for (const step of steps) if (step.getBoundingClientRect().top <= innerHeight*.54) activeStep = step.id;
+    steps.forEach(step => step.classList.toggle('is-active',step.id === activeStep));
+    mark(stepLinks,activeStep);
+  }
+  function schedule(){ if(!pending){pending=true;requestAnimationFrame(update);} }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('load',schedule);
+  update();
+  const dialog = document.getElementById('wireframe-dialog');
+  const opener = document.getElementById('open-wireframe');
+  const closer = document.getElementById('close-wireframe');
+  opener.addEventListener('click',() => {
+    if (typeof dialog.showModal === 'function') {dialog.showModal();closer.focus();}
+    else location.href=opener.querySelector('img').src;
+  });
+  closer.addEventListener('click',() => dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>opener.focus());
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+ // Match fragment scrolling to the actual sticky navigation height.
+ function setCaseNavOffset(){
+   const n=document.querySelector('.case-nav');
+   if(n) {
+     document.documentElement.style.scrollPaddingTop=(n.offsetHeight+16)+'px';
+   }
+ }
+ setCaseNavOffset();
+ if('ResizeObserver' in window) new ResizeObserver(setCaseNavOffset).observe(document.querySelector('.case-nav'));
+ window.addEventListener('resize',setCaseNavOffset);
+</script>
+</body>
 </html>

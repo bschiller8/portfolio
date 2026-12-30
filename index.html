@@ -1,261 +1,197 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Benjamin Schiller — Portfolio</title>
-    <meta name="description" content="CS + HCI/UX portfolio: case studies, projects, and contact." />
-    <link rel="stylesheet" href="assets/style.css" />
-  </head>
-  <script>
-  // Simple reveal animations on load + scroll
-  const items = document.querySelectorAll(
-    ".landing-copy, .landing-card, .scroll-cue, #case-studies .section-title, #case-studies .card"
-  );
-
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!prefersReduced) {
-    items.forEach((el) => el.classList.add("reveal"));
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    items.forEach((el) => io.observe(el));
-  }
-</script>
-
-  <body class="home">
-<header class="header">
-  <div class="container">
-    <div class="brand">
-      <a href="about.html" class="avatar-link" aria-label="About me">
-        <img class="avatar" src="assets/photos/headshot.jpg" alt="Benjamin Schiller" />
-      </a>
-
-      <div class="brand-text">
-        <div class="name">Benjamin O. Schiller</div>
-        <div class="tagline">CS + Sociology @ University of Florida</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Benjamin Schiller — HCI, design, research and photography.">
+  <title>Benjamin Schiller — Personal Archive</title>
+  <link rel="stylesheet" href="assets/homepage.css">
+  <link rel="stylesheet" href="assets/bitmap-press.css">
+  <link rel="stylesheet" href="assets/moon-landing.css">
+</head>
+<body>
+  <a class="skip" href="#archive">Skip to selected work</a>
+  <nav class="scroll-nav" aria-label="Explore the portfolio">
+    <a class="scroll-brand" href="#landing" aria-label="Benjamin Schiller, home">BS<span>.</span></a>
+    <div class="scroll-nav-links">
+      <a href="#case-studies" data-nav="case-studies">Work</a>
+      <a href="#photography" data-nav="photography">Photography</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </div>
+    <a class="scroll-resume" href="assets/BenjaminSchillerResumeSubmit.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </nav>
+  <section class="cosmic-hero" id="landing" aria-labelledby="landing-name">
+    <header class="hero-masthead">
+      <p class="hero-identity">Human-computer interaction</p>
+      <h1 id="landing-name">Benjamin Schiller<span>.</span></h1>
+    </header>
+    <div class="hero-spread">
+      <div class="hero-copy">
+        <p class="hero-bio">I’m a master’s student in Human-Computer Interaction at the University of Maryland, exploring how research, design and technology can make digital experiences more intuitive and accessible.</p>
+        <p class="hero-location">Based in the Washington, DC area</p>
+        <div class="hero-actions"><a href="#case-studies" class="hero-cta">Explore my work <span aria-hidden="true">↘</span></a><a href="#about" class="hero-about">About me <span aria-hidden="true">↗</span></a></div>
       </div>
+      <figure class="hero-artwork">
+        <img src="assets/landing/celestial-print.jpg" width="1600" height="1152" fetchpriority="high" alt="Retro blue and ivory celestial print with a ringed planet, crescent moon and rippling cosmic patterns">
+      </figure>
     </div>
-
-    <nav class="nav">
-      <a href="#case-studies">Case Studies</a>
-      <a href="#projects">Projects</a>
-      <a href="about.html">About Me</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="cta">
-      <a class="btn primary" href="assets/BenjaminSchillerResumeSubmit.pdf" target="_blank" rel="noreferrer">
-        Resume (PDF)
-      </a>
-      <a class="btn" href="https://www.linkedin.com/in/benjaminschillerr" target="_blank" rel="noreferrer">
-        LinkedIn
-      </a>
-      <a class="btn" href="https://github.com/bschiller8" target="_blank" rel="noreferrer">
-        GitHub
-      </a>
-    </div>
-  </div>
-</header>
-
-
-    <main class="container">
-<section class="landing-hero" aria-label="Intro">
-  <div class="landing-hero-inner">
-    <div class="landing-copy">
-      <div class="landing-id"></div>
-
-      <h1 class="landing-title">
-        Hi, I'm Ben <span class="wave" aria-hidden="true">👋</span>
-      </h1>
-
-      <p class="landing-subtitle">
-        I’m a Computer Science student with a Sociology minor, focused on Human-Computer Interaction.
-        I enjoy working at the intersection of design and engineering, where usability, performance, 
-        and implementation all matter.
-      </p>
-
-      <div class="landing-cta">
-
+  </section>
+  <main id="archive" class="scrolly">
+    <section id="case-studies" class="work-chapter" aria-labelledby="work-title" data-section>
+      <div class="work-intro">
+        <div>
+          <h2 id="work-title">Selected<br><em>work.</em></h2>
+          <p>Research, interaction design, and development.</p>
+        </div>
+        <nav class="work-index" aria-label="Project index"><h3>Project index</h3>
+          <a href="#work-doodlenaut">Doodlenaut <span aria-hidden="true">↓</span></a><a href="#work-grocerly">Grocerly <span aria-hidden="true">↓</span></a><a href="#work-minesweeper">Minesweeper <span aria-hidden="true">↓</span></a><a href="#work-portfolio">This portfolio <span aria-hidden="true">↓</span></a>
+        </nav>
       </div>
-    </div>
-    <div class="hero-image">
-      <img src="assets/photos/headshot.jpg" alt="Ben headshot" />
-    </div>
-  </div>
-    
-
-
-
-    <a class="scroll-cue" href="#case-studies" aria-label="Scroll to case studies">
-      <span class="scroll-dot"></span>
-      <span class="scroll-text">Scroll</span>
-    </a>
-  </div>
-</section>
-
-
-
-      <section id="case-studies" class="section">
-        <div class="section-title">
-          <h2>UX Case Studies</h2>
-          <p>Problem → research → iterations → prototype.</p>
+      <div id="projects" class="project-spreads">
+        <article class="spread spread-doodlenaut" id="work-doodlenaut" data-chapter>
+      <a class="project-card" href="projects/doodlenaut.html" aria-labelledby="work-doodlenaut-title work-doodlenaut-action">
+      <div class="spread-image"><img src="assets/archive-previews/doodlenaut.png" alt="Doodlenaut character customization screen" loading="lazy"><span class="image-link" aria-hidden="true">↗</span></div>
+      <div class="spread-copy">
+        <p class="spread-field">UX research / A/B testing</p>
+        <h3 id="work-doodlenaut-title">Doodlenaut</h3>
+        <p class="spread-description">Comparing two character customization interfaces to understand how different interaction patterns affect the user experience.</p>
+        <span class="spread-link" id="work-doodlenaut-action">Read case study <span aria-hidden="true">↗</span></span>
+      </div>
+    </a></article><article class="spread spread-grocerly" id="work-grocerly" data-chapter>
+      <a class="project-card" href="projects/grocerly.html" aria-labelledby="work-grocerly-title work-grocerly-action">
+      <div class="spread-image"><img src="assets/archive-previews/grocerly.png" alt="Three Grocerly mobile wireframes" loading="lazy"><span class="image-link" aria-hidden="true">↗</span></div>
+      <div class="spread-copy">
+        <p class="spread-field">UX/UI design / prototyping</p>
+        <h3 id="work-grocerly-title">Grocerly</h3>
+        <p class="spread-description">A research-driven approach to grocery and meal planning, developed over a six-week design sprint.</p>
+        <span class="spread-link" id="work-grocerly-action">Read case study <span aria-hidden="true">↗</span></span>
+      </div>
+    </a></article><article class="spread spread-minesweeper" id="work-minesweeper" data-chapter>
+      <a class="project-card" href="projects/minesweeper.html" aria-labelledby="work-minesweeper-title work-minesweeper-action">
+      <div class="spread-image"><img src="assets/archive-previews/minesweeper.png" alt="Screenshot of my Minesweeper programming project" loading="lazy"><span class="image-link" aria-hidden="true">↗</span></div>
+      <div class="spread-copy">
+        <p class="spread-field">C++ / software development</p>
+        <h3 id="work-minesweeper-title">Minesweeper</h3>
+        <p class="spread-description">An exploration of game logic, interface behavior and interactive software development.</p>
+        <span class="spread-link" id="work-minesweeper-action">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a></article><article class="spread spread-portfolio" id="work-portfolio" data-chapter>
+      <a class="project-card" href="projects/portfolio.html" aria-labelledby="work-portfolio-title work-portfolio-action">
+      <div class="spread-image"><div class="mini-cover" aria-hidden="true"><img src="assets/photography/mountain-ridges.png" alt="" loading="lazy"><span>BENJAMIN<br>SCHILLER.</span><i>DESIGN / CODE</i></div><span class="image-link" aria-hidden="true">↗</span></div>
+      <div class="spread-copy">
+        <p class="spread-field">Creative development / web design</p>
+        <h3 id="work-portfolio-title">This portfolio</h3>
+        <p class="spread-description">An ongoing experiment in translating my interests in photography, design and technology into a personal space on the web.</p>
+        <span class="spread-link" id="work-portfolio-action">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a></article>
+      </div>
+    </section>
+    <section id="photography" class="photo-chapter" aria-labelledby="photography-title" data-section>
+      <header class="photo-heading">
+        <h2 id="photography-title">Through<br><em>my lens.</em></h2>
+        
+        <p>A collection of moments, places and things I've noticed along the way. Select any photograph to view it in full.</p>
+      </header>
+      <div class="lunar-sheet" aria-label="Moon photographs">
+        <button class="lunar-photo" type="button" data-kind="photo" data-label="Blue hour"><img src="assets/photography/moon-blue.jpg" alt="Half moon in a deep blue evening sky framed by bare branches" loading="lazy" width="1536" height="2048"><span class="lunar-caption">Blue hour</span></button>
+        <button class="lunar-photo" type="button" data-kind="photo" data-label="Crescent"><img src="assets/photography/moon-crescent.jpg" alt="Bright crescent moon in a grey sky surrounded by dark tree branches" loading="lazy" width="1536" height="2048"><span class="lunar-caption">Crescent</span></button>
+        <button class="lunar-photo lunar-orange" type="button" data-kind="photo" data-label="Orange moon"><img src="assets/photography/moon-orange.jpg" alt="Orange full moon against a black sky" loading="lazy" width="699" height="525"><span class="lunar-caption">Orange moon</span></button>
+      </div>
+      <div class="photo-sheet">
+        <button class="print-photo birds" type="button" data-kind="photo" data-label="Birds &amp; buildings" data-overview="true"><img loading="lazy" src="assets/photography/birds-and-buildings.png" alt="Birds in flight against ornate city architecture"><span class="photo-caption">Birds &amp; buildings</span></button><button class="print-photo cat" type="button" data-kind="photo" data-label="Cat stencil" data-overview="true"><img loading="lazy" src="assets/photography/cat-stencil.png" alt="Blue cat skeleton stencil on concrete"><span class="photo-caption">Cat stencil</span></button><button class="print-photo heart" type="button" data-kind="photo" data-label="Fresh paint" data-overview="true"><img loading="lazy" src="assets/photography/heart-mural.png" alt="A pedestrian passing a painted red heart on a blue wall"><span class="photo-caption">Fresh paint</span></button><button class="print-photo scooter" type="button" data-kind="photo" data-label="Night street" data-overview="true"><img loading="lazy" src="assets/photography/night-scooter.png" alt="A motion-blurred scooter passing graffiti-covered storefronts at night"><span class="photo-caption">Night street</span></button><button class="print-photo records" type="button" data-kind="photo" data-label="Found objects"><img src="assets/photography/records-and-cans.png" loading="lazy" alt="Record sleeve, newspapers and discarded drink cans"><span class="photo-caption">Found objects</span></button><button class="print-photo ridges" type="button" data-kind="photo" data-label="Mountain ridges" data-overview="true"><img loading="lazy" src="assets/photography/mountain-ridges.png" alt="Blue-green mountain ridges viewed from above"><span class="photo-caption">Mountain ridges</span></button><button class="print-photo guitar" type="button" data-kind="photo" data-label="Live music"><img src="assets/photography/guitarist.png" loading="lazy" alt="Guitarist on a stage lit by red and blue lights"><span class="photo-caption">Live music</span></button><button class="print-photo eye" type="button" data-kind="photo" data-label="Street markings"><img src="assets/photography/graffiti-eye.png" loading="lazy" alt="Stylized eye painted on a weathered blue-grey surface"><span class="photo-caption">Street markings</span></button><button class="print-photo bunker" type="button" data-kind="photo" data-label="Concrete &amp; greenery"><img src="assets/photography/graffiti-bunker.png" loading="lazy" alt="Graffiti-covered concrete structure amid greenery under an overcast sky"><span class="photo-caption">Concrete &amp; greenery</span></button><button class="print-photo ceramic" type="button" data-kind="photo" data-label="Ceramic creature"><img src="assets/photography/ceramic-creature.png" loading="lazy" alt="Small black creature painted on a green ceramic tile"><span class="photo-caption">Ceramic creature</span></button><button class="print-photo space" type="button" data-kind="photo" data-label="Space artwork"><img src="assets/photography/space-art.png" loading="lazy" alt="Photograph of space-themed artwork with a ringed planet and blue clouds"><span class="photo-caption">Space artwork</span></button>
+      </div>
+    </section>
+    <section id="about" class="about-chapter" aria-labelledby="about-title" data-section>
+      <div class="about-collage">
+        <figure class="about-photo"><img src="assets/photography/ben-moon.jpg" alt="Ben photographed from below, reaching up towards the sky and a crescent moon" loading="lazy" width="1577" height="2048"><figcaption>Under the moon.</figcaption></figure>
+      </div>
+      <div class="about-copy">
+        <h2 id="about-title">Hey,<br><em>I'm Ben.</em></h2>
+        <p>I'm a master's student in Human-Computer Interaction at the University of Maryland, with a background in computer science and sociology. I'm interested in the intersection of people, design and technology, and in creating intuitive, accessible digital experiences.</p>
+        <div class="about-aside">
+          <p>Outside of design and development, I love photography, traveling, hiking and spending time outdoors.</p>
+          <p class="about-location">Based in the Washington, DC area.</p>
+          <a class="spread-link" href="assets/BenjaminSchillerResumeSubmit.pdf" target="_blank" rel="noopener noreferrer">View my résumé ↗</a>
         </div>
-
-        <div class="grid">
-          <a class="card" href="projects/grocerly.html">
-            <div class="card-media">
-              <img
-                src="assets/thumbs/grocerly-header.png"
-                alt="Grocerly mobile app interface preview"
-                loading="lazy"
-              />
-            </div>
-            <div class="card-top">
-              <h3>Grocerly</h3>
-              <span class="pill">Case Study</span>
-            </div>
-            <p>A research-driven grocery and meal-planning app that supports users in planning meals around their schedules, dietary preferences, and existing pantry items.</p>
-            <div class="card-meta">Figma • Usability testing • Accessibility</div>
-          </a>
-
-          <a class="card" href="projects/doodlenaut.html">
-            <div class="card-media">
-              <img
-                src="assets/thumbs/doodlenaut-header.png"
-                alt="Doodlenaut interface preview"
-                loading="lazy"
-              />
-            </div>
-
-            <div class="card-top">
-              <h3>Doodlenaut</h3>
-              <span class="pill">Case Study</span>
-            </div>
-
-            <p>A character customization game designed to compare two interface designs through user research and evaluation.</p>
-            <div class="card-meta">React • Usability testing • Quant + Qual analysis</div>
-          </a>
-
-
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="section-title">
-          <h2>Dev Projects</h2>
-          <p>Development-focused projects and technical builds.</p>
-        </div>
-
-        <div class="grid">
-          <a class="card" href="projects/minesweeper.html">
-            <div class="card-media">
-              <img
-                src="assets/thumbs/minesweeper-header.png"
-                alt="Minesweeper gameplay preview"
-                loading="lazy"
-              />
-            </div>
-
-            <div class="card-top">
-              <h3>Minesweeper</h3>
-              <span class="pill">C++</span>
-            </div>
-
-            <p>A classic Minesweeper implementation focused on smooth interactions and reliable game logic.</p>
-            <div class="card-meta">Game logic • UI feedback • Edge cases</div>
-          </a>
-
-
-<a class="card" href="projects/portfolio.html">
-  <div class="card-media">
-    <img
-      src="assets/thumbs/portfolio-header.png"
-      alt="Portfolio code and layout preview"
-      loading="lazy"
-    />
-  </div>
-
-  <div class="card-top">
-    <h3>This Portfolio</h3>
-    <span class="pill">Live</span>
-  </div>
-
-  <p>This portfolio was designed and coded from scratch.</p>
-
-  <div class="card-meta">HTML • CSS • GitHub Pages</div>
-</a>
-
-
-
-      </section>
-
-<section id="about" class="section">
-  <div class="section-title">
-    <h2>About</h2>
-    <p>Quick context about me.</p>
-  </div>
-
-  <div class="two-col">
-    <div class="panel">
-      <h3>Background</h3>
-      <ul>
-        <li>BS Computer Science, Sociology minor (UF)</li>
-        <li>HCI-focused coursework + thinking</li>
-        <li>UX + front-end + research experience</li>
-      </ul>
-    </div>
-
-    <div class="panel">
-      <h3>Currently</h3>
-      <ul>
-        <li>Looking for HCI/UX + front-end opportunities</li>
-        <li>Building projects and case studies with clear outcomes</li>
-      </ul>
-    </div>
-  </div>
-
-<p class="about-more">
-  Learn more about me here:
-  <a class="about-link" href="about.html">About Me</a>
-</p>
-</section>
-
-
-      <section id="contact" class="section">
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>Let's get in touch :)</p>
-        </div>
-
-        <div class="contact">
-          <a class="btn primary" href="mailto:benotto1208@icloud.com">benotto1208@icloud.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/benjaminschillerr" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="btn" href="https://github.com/bschiller8" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
-
-        <p class="footnote">
-          Phone: (863) 608-2588 • Resume link at top
-        </p>
-      </section>
-    </main>
-
-    <footer class="container footer">
-      <span>© <span id="y"></span> Benjamin Schiller</span>
-      <script>
-        document.getElementById("y").textContent = new Date().getFullYear();
-      </script>
+      </div>
+    </section>
+    <footer id="contact" class="contact-chapter" data-section>
+      <h2>Let’s<br><em>connect.</em></h2>
+      <div class="contact-links">
+        <a href="mailto:benotto1208@icloud.com">Email <span>↗</span></a>
+        <a href="https://www.linkedin.com/in/benjaminschillerr" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+        <a href="https://github.com/bschiller8" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+        <a href="#landing">Back to top <span>↑</span></a>
+      </div>
+      <p class="scroll-copyright">© <span id="year">2026</span> Benjamin O. Schiller · Washington, DC area</p>
     </footer>
-  </body>
+  </main>
+  <dialog id="photo-viewer" aria-labelledby="viewer-caption">
+    <div class="dialog-top"><button type="button" id="close-photo">Close ✕</button></div>
+    <img id="viewer-image" alt="">
+    <div class="dialog-bottom"><button type="button" id="previous-photo" aria-label="Previous photograph">←</button><p id="viewer-caption" aria-live="polite"></p><button type="button" id="next-photo" aria-label="Next photograph">→</button></div>
+  </dialog>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const photos = [...document.querySelectorAll('[data-kind="photo"]')];
+    const viewer = document.getElementById('photo-viewer');
+    const viewerImage = document.getElementById('viewer-image');
+    let current = 0, opener = null;
+    function showPhoto(i) {
+      current = (i + photos.length) % photos.length;
+      const photo = photos[current], img = photo.querySelector('img');
+      viewerImage.src = img.src;
+      viewerImage.alt = img.alt;
+      document.getElementById('viewer-caption').textContent = photo.dataset.label + ' · ' + (current+1) + '/' + photos.length;
+    }
+    photos.forEach((photo, i) => photo.addEventListener('click', () => { opener = photo; if (typeof viewer.showModal !== 'function') {window.open(photo.querySelector('img').src, '_blank', 'noopener');return;} showPhoto(i); viewer.showModal(); document.getElementById('close-photo').focus(); }));
+    document.getElementById('close-photo').addEventListener('click', () => viewer.close());
+    document.getElementById('previous-photo').addEventListener('click', () => showPhoto(current-1));
+    document.getElementById('next-photo').addEventListener('click', () => showPhoto(current+1));
+    viewer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') {e.preventDefault();showPhoto(current-1);} else if (e.key === 'ArrowRight') {e.preventDefault();showPhoto(current+1);} });
+    viewer.addEventListener('close', () => { if (opener) opener.focus(); });
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+    // A continuous page: navigation never hides or replaces content.
+    const nav = document.querySelector('.scroll-nav');
+    const navLinks = [...nav.querySelectorAll('[data-nav]')];
+    const sections = [...document.querySelectorAll('[data-section]')];
+    let scheduled = false;
+    function updateNavOffset(){document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 15) + 'px';}
+    if ('ResizeObserver' in window) new ResizeObserver(updateNavOffset).observe(nav);
+    updateNavOffset();
+    function scrollUpdate() {
+      scheduled = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY/max)) : 0;
+      nav.style.setProperty('--progress', ratio);
+      let active = null;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= innerHeight * .46) active = section.id;
+      }
+      if (ratio > .99) active = 'contact';
+      navLinks.forEach(link => {
+        if (link.dataset.nav === active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    function requestUpdate() {
+      if (!scheduled) { scheduled = true; requestAnimationFrame(scrollUpdate); }
+    }
+    addEventListener('scroll',requestUpdate,{passive:true});
+    addEventListener('resize',()=>{updateNavOffset();requestUpdate();});
+    addEventListener('load',requestUpdate);
+    scrollUpdate();
+    // Optional visible section feedback; all content stays accessible without JavaScript.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('in-view',entry.isIntersecting));
+      },{threshold:.15});
+      document.querySelectorAll('[data-chapter]').forEach(el=>observer.observe(el));
+    }
+  </script>
+</body>
 </html>

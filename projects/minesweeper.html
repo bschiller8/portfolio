@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minesweeper — Project</title>
     <meta name="description" content="Minesweeper — gameplay demo, implementation notes, and project highlights." />
-    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/case-press.css" />
 
     <style>
       .section-kicker{
@@ -86,7 +86,7 @@
     </style>
   </head>
 
-  <body class= "minesweeper">
+  <body class="legacy-press minesweeper">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="container case-topbar">
@@ -116,9 +116,9 @@
         </div>
 
         <div class="cta" style="margin-top:18px;">
-          <a class="btn primary" href="#" target="_blank">Play Live</a>
+          
           <a class="btn" href="https://github.com/bschiller8/min3sweep" target="_blank">View Repo</a>
-          <a class="btn" href="#demo">Watch demo</a>
+          
         </div>
 
         <div class="quick-scan">
@@ -144,7 +144,7 @@
           <a href="#overview">Overview</a>
           <a href="#build">What I built</a>
           <a href="#tech">Tech Notes</a>
-          <a href="#demo">Demo</a>
+          
           <a href="#files">Links</a>
           <a href="#reflection">Reflection</a>
         </aside>
@@ -222,16 +222,7 @@
           </section>
 
       
-          <section id="demo" class="section">
-            <div class="section-kicker"><span class="kicon">▶</span> Demo</div>
-            <div class="section-title">
-              <h2>Demo</h2>
-            </div>
-
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed/" allowfullscreen></iframe>
-            </div>
-          </section>
+          
 
 
           <section id="files" class="section">
@@ -241,7 +232,6 @@
             </div>
 
             <div class="two-col">
-              <div class="panel">
               <div class="panel">
                 <h3>Code</h3>
                 <ul><li><a class="link" href="https://github.com/bschiller8/min3sweep" target="_blank">GitHub repo</a></li></ul>
@@ -263,8 +253,6 @@
                   <li>Clear and consistent state management is important for interactive games, especially when multiple states for the tiles (hidden, revealed, flagged) coexist.</li>
                   <li>Handling edge cases, such as first-click safety, win detection, and rapid input, has a major impact on how clean the game feels.</li>
                   <li>Small interaction details, like immediate visual feedback and input validation, strongly influence perceived responsiveness and quality.</li>
-                </ul>
-
                 </ul>
               </div>
               <div class="panel">

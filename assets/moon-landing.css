@@ -1,0 +1,123 @@
+/* Astronomy / printed editorial theme. Requires the existing homepage.css
+   and bitmap-press.css; loaded last. No new images, fonts or scripts. */
+:root{
+  --paper:#eee7d9;--paper-bright:#f9f3e8;--ink:#1e1c20;
+  --blue:#365d78;--green:#405e57;--yellow:#edc28e;--orange:#a34624;
+  --line:#1e1c2055;--celestial-ink:#211d25;--celestial-paper:#f4eee2;
+  --celestial-blue:#a9c9d8;--moon-orange:#e7a36f;
+  --astro-display:Cover,"Arial Narrow",Impact,sans-serif;
+  --gutter:clamp(21px,5.3vw,90px);
+}
+body{background:var(--paper);color:var(--ink)}
+/* A light, non-interactive screen-print texture across the paper. */
+body::before{
+  background:radial-gradient(circle at 17% 31%,#241d19 .45px,transparent 1px) 0 0/5px 7px,
+             radial-gradient(circle at 71% 84%,#74553f .45px,transparent 1px) 0 0/9px 11px;
+  opacity:.075;
+}
+::selection{background:var(--moon-orange);color:var(--ink)}
+.scroll-nav{background:var(--paper);border-bottom:1px solid var(--ink)}
+.scroll-brand{font-family:var(--astro-display);font-size:34px;letter-spacing:-.035em}
+.scroll-brand span{color:var(--orange)}
+.scroll-nav-links a,.scroll-resume{font-weight:600}
+.scroll-resume:hover{background:var(--ink);color:var(--paper)}
+.scroll-progress{background:var(--orange)}
+/* The cover is a poster, not a split-background hero: one masthead,
+   a large unoccluded illustration, and a quiet editorial column. */
+.cosmic-hero{
+  display:block;position:relative;background:var(--paper);color:var(--ink);
+  min-height:0;padding:clamp(20px,3vw,42px) var(--gutter) clamp(26px,4vw,58px);
+  border-bottom:4px double var(--ink);isolation:isolate;overflow:hidden;
+}
+.cosmic-hero::after{display:none}
+.hero-masthead{position:relative;border-bottom:1px solid var(--ink);padding-bottom:clamp(15px,2vw,30px);margin-bottom:clamp(16px,2vw,28px)}
+.hero-masthead .hero-identity{
+  display:block;max-width:calc(100% - 46px);width:fit-content;
+  font:600 clamp(12px,1.1vw,15px)/1.4 var(--mono);
+  letter-spacing:.05em;text-transform:uppercase;border:0;padding:0;margin:0 0 13px;color:var(--ink);
+}
+.hero-masthead::after{
+  content:"";position:absolute;right:0;top:0;width:24px;aspect-ratio:1;background:var(--ink);
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);
+  pointer-events:none;
+}
+.hero-masthead h1{
+  font:700 clamp(63px,12.3vw,226px)/.84 var(--astro-display);
+  color:var(--ink);letter-spacing:-.024em;text-transform:uppercase;
+  margin:0;text-wrap:balance;
+}
+.hero-masthead h1 span{color:var(--orange)}
+.hero-spread{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.68fr);gap:clamp(22px,3.5vw,62px);align-items:stretch}
+.cosmic-hero .hero-copy{
+  display:flex;flex-direction:column;justify-content:center;position:relative;
+  width:100%;max-width:none;min-width:0;padding:clamp(16px,2vw,32px) 0;
+}
+.cosmic-hero .hero-copy::before{content:"";display:block;width:46px;height:1px;background:var(--ink);margin-bottom:24px}
+.cosmic-hero .hero-bio{font:clamp(17px,1.65vw,23px)/1.52 var(--body);max-width:36ch;color:var(--ink);margin:0 0 20px}
+.cosmic-hero .hero-location{font:700 14px/1.5 var(--body);color:#3d4f67;padding-top:15px;border-top:1px solid var(--line);margin-bottom:24px}
+.cosmic-hero .hero-actions{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.cosmic-hero .hero-cta{background:var(--ink);color:var(--celestial-paper);border:1px solid var(--ink);box-shadow:none;border-radius:0}
+.cosmic-hero .hero-cta:hover{background:#433745;transform:none}
+.cosmic-hero .hero-about{color:var(--ink);border:1px solid var(--ink);background:transparent}
+.cosmic-hero .hero-about:hover{background:var(--ink);color:var(--paper)}
+.hero-artwork{position:relative;inset:auto;margin:0;display:grid;align-items:center;overflow:hidden;background:var(--celestial-ink);border:1px solid var(--ink);min-width:0}
+.hero-artwork img{width:100%;height:auto;object-fit:contain;max-width:none;display:block}
+.hero-artwork::after{display:none}
+/* Case-study previews: dark ink mats, unfiltered evidence, archival rules. */
+.work-intro h2,.photo-heading h2,.about-copy h2,.contact-chapter h2{
+  font:700 clamp(62px,9vw,145px)/.83 var(--astro-display);letter-spacing:-.025em;
+}
+.work-intro h2 em,.photo-heading h2 em,.about-copy h2 em,.contact-chapter h2 em{
+  font:inherit;font-style:normal;letter-spacing:inherit;color:var(--blue);
+}
+.work-intro,.photo-heading{border-bottom:4px double currentColor}
+.spread-copy h3{font:700 clamp(44px,6.1vw,100px)/.9 var(--astro-display);letter-spacing:-.02em}
+.spread-image{background:var(--celestial-ink)!important}
+.spread-image::before{background:radial-gradient(circle,#d9d4cb55 .5px,transparent .9px) 0 0/7px 9px;opacity:.24}
+.spread-image>img{border-color:#e5d9c2;box-shadow:none}
+.project-card:hover .spread-image,.project-card:focus-visible .spread-image{box-shadow:4px 4px 0 var(--orange)}
+.mini-cover img{filter:none;mix-blend-mode:normal;opacity:1}
+.mini-cover span{font:700 clamp(28px,5vw,78px)/.86 var(--astro-display);letter-spacing:-.015em;box-shadow:none}
+.spread-link{border:1px solid var(--ink)}
+/* A dark photographic chapter, like a celestial observation contact sheet. */
+.photo-chapter{background:var(--celestial-ink);color:var(--celestial-paper);border-color:var(--celestial-paper)}
+.photo-chapter .photo-heading p{color:var(--celestial-paper)}
+.photo-heading h2 em{color:var(--celestial-blue)}
+.lunar-sheet{display:grid;grid-template-columns:1fr 1fr 1.45fr;align-items:stretch;gap:clamp(12px,1.4vw,22px);margin:0 0 clamp(24px,3.5vw,52px)}
+.lunar-photo{display:flex;flex-direction:column;min-width:0;padding:4px 4px 0;border:1px solid #d8cdb9;background:#18161b;cursor:zoom-in;transition:box-shadow .2s}
+.lunar-photo img{display:block;object-fit:contain;background:#17171b;width:100%;height:clamp(220px,34vw,460px);filter:none}
+.lunar-caption{display:block;border-top:1px solid #d8cdb966;font:14px/1.4 var(--body);padding:10px 8px;text-align:left;color:var(--celestial-paper)}
+.photo-sheet .print-photo{border-color:#d8cdb9;background:#18161b}
+.photo-caption{background:#18161b;color:var(--celestial-paper);border-color:#d8cdb966}
+.lunar-photo:hover,.print-photo:hover{box-shadow:3px 3px 0 var(--moon-orange)}
+.photo-chapter button:focus-visible{outline-color:var(--celestial-blue)}
+/* Portrait and footer preserve the existing image and accessible controls. */
+.about-collage::before{background:radial-gradient(circle,#44445d 1px,transparent 1.45px) 0 0/6px 6px,#b1bdc5}
+.about-photo img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
+.about-copy .about-location{color:#3d4f67}
+.contact-chapter{background:#dce3df}
+.contact-chapter h2 em{color:var(--ink)}
+@media(max-width:1000px){
+  .hero-spread{grid-template-columns:minmax(200px,.83fr) minmax(0,1.17fr);gap:25px}
+  .hero-masthead h1{font-size:12.3vw}
+}
+@media(max-width:760px){
+  .scroll-brand{font-size:29px}
+  .cosmic-hero{display:block;min-height:0;padding:28px var(--gutter) 32px;gap:0}
+  .hero-masthead h1{font-size:clamp(66px,18vw,132px);line-height:.85;letter-spacing:-.02em;text-wrap:initial}
+  .hero-spread{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cosmic-hero .hero-copy{width:100%;padding:0;display:block}
+  .cosmic-hero .hero-copy::before{display:none}
+  .cosmic-hero .hero-bio{max-width:48ch;margin-bottom:14px}
+  .cosmic-hero .hero-location{margin-bottom:17px;padding-top:12px}
+  .hero-artwork{position:relative;inset:auto;aspect-ratio:auto;margin:0;width:auto}
+  .hero-artwork img{height:auto;object-fit:contain}
+  .work-intro h2,.photo-heading h2,.about-copy h2,.contact-chapter h2{font-size:clamp(57px,13vw,93px)}
+  .spread-copy h3{font-size:clamp(44px,10vw,74px)}
+  .lunar-sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .lunar-photo img{height:auto;aspect-ratio:3/4}
+  .lunar-orange{grid-column:1/-1}
+  .lunar-orange img{aspect-ratio:699/525;max-height:400px}
+}
+@media(max-width:355px){.hero-masthead h1{font-size:clamp(52px,17vw,60px)}}
+@media(prefers-reduced-motion:reduce){.lunar-photo{transition:none}}
