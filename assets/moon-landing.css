@@ -134,3 +134,8 @@ body::before{
 .hero-masthead::after {
     display: none;
 }
+
+.hero-masthead::after {
+    content: none !important;
+    display: none !important;
+}
